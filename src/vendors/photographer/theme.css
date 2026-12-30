@@ -1,8 +1,5 @@
-@font-face{font-family:Khand;src:url(fonts/khand-latin-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Khand;src:url(fonts/khand-latin-300.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:Khand;src:url(fonts/khand-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--ground:#0f1b3d;--ink:#ffe9cf;--mark:#ff9d4d;--on-mark:#0f1b3d;--dark:#0a122b;--show:Khand,Impact,sans-serif;--show-weight:600;--text:Khand,system-ui,sans-serif;--day-scheme:light}
-body{font-size:1.3rem;line-height:1.45}
-.hero h1{line-height:.82;font-size:clamp(4.2rem,12vw,11rem)}
-#scene{--t:.39}
-.dawn{opacity:min(1,calc(var(--t)*2.2))}.morning{opacity:max(0,calc((var(--t) - .45)*1.8))}
-.sun{transform:translateY(calc(var(--t)*-300px))}
+@font-face{font-family:Khand;src:url(fonts/khand-latin-500.woff2) format("woff2");font-weight:500;font-display:swap}
+/* The camera's black, and the colours of one dawn: rose, peach and vermilion. */
+:root{--body:#0b0a0d;--peach:#f7d9c4;--rose:#eab9a6;--ink:#1c1218;--vermilion:#a83410;--glow:#ffb37a;--chat-bg:var(--body);--chat-fg:#f6ebe3;--chat-muted:#b8a49c;--chat-line:#3a3136;--chat-soft:#1b171c;--chat-warn:#ffb37a;--chat-on:#1c1218;--chat-pad:0;--show:Khand,Impact,sans-serif;--text:Khand,system-ui,sans-serif;--edge:clamp(1.1rem,2.4vw,2.4rem)}

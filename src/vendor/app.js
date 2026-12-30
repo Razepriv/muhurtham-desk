@@ -1,4 +1,4 @@
-// The vendor's page: the day check and the drawing. The assistant is mounted by site.js.
+// The vendor's page: the day check and its scene. The assistant is mounted by site.js.
 import { answerDay } from "./answer.js";
 import { TERMS } from "./terms.js";
 import { drawScene } from "./scene.js";

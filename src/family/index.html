@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhurtham Desk: find where your wedding vendors clash</title>
 <meta name="description" content="Enter your wedding plan. Muhurtham Desk asks each vendor's own website and shows where they clash, with both facts and who can fix it.">
-<meta name="theme-color" content="#f5b51a">
+<meta name="theme-color" content="#10120f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="agent-manifest" href="agent-manifest.json">
+<link rel="preload" href="art/table.webp" as="image" media="(min-width:761px)">
 <link rel="preload" href="fonts/anek-latin-latin-300-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="js/app.js"></script>
@@ -17,37 +18,45 @@
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top wrap">
   <a class="brand" href="#main">Muhurtham Desk <span lang="ta">முகூர்த்தம்</span></a>
-  <nav aria-label="Page"><a href="#day">The day</a><a href="#settle">Clashes</a><a href="#vendors">Vendors</a><a href="#assistant">Assistant</a><a href="#reuse">For vendors</a></nav>
+  <nav aria-label="Page"><a href="#day">The day</a><a href="#settle">Clashes</a><a href="#vendors">Vendors</a><a href="#assistant">Assistant</a></nav>
 </header>
 <main id="main">
-<section class="hero wrap">
+<section class="hero">
   <h1>See where your wedding vendors clash, before the wedding day.</h1>
-  <svg id="kolam" role="img" aria-label="A kolam's dots, waiting for its line."></svg>
-  <form id="plan-form" class="plan" novalidate aria-label="Your wedding plan">
-    <p>We expect <label><span>Guests</span><input class="short" name="guests" type="number" min="1" inputmode="numeric" required></label> guests on <b id="weekday"></b> <label><span>Wedding date</span><input name="date" type="date" required></label>. The muhurtham runs from <label><span>Muhurtham starts</span><input name="start" type="time" required></label> to <label><span>Muhurtham ends</span><input name="end" type="time" required></label>, and the meal from <label><span>Meal starts</span><input name="mealStart" type="time"></label> to <label><span>Meal ends</span><input name="mealEnd" type="time"></label>.</p>
-    <p id="plan-problem" class="bad" role="alert"></p>
-  </form>
+  <div class="table" id="table">
+    <picture><source media="(max-width:760px)" srcset="art/table-tall.webp" width="941" height="1672"><img src="art/table.webp" width="1920" height="1080" alt="Four things on dark stone, joined by one yellow thread: a temple key, rice on a banana leaf, a jasmine garland and a camera lens." fetchpriority="high"></picture>
+    <svg id="thread" role="img" aria-label="No vendor has answered yet." viewBox="0 0 1600 900" preserveAspectRatio="none"></svg>
+    <div id="gaps" aria-hidden="true"></div>
+    <ul id="things"></ul>
+  </div>
   <div class="ask">
-    <button id="ask-all" class="go" type="button">Ask all four vendors</button>
-    <p id="verdict" role="status"></p>
-    <p class="small">This is a sample wedding with four vendors that we made up. Asking reads the public terms on each vendor's website and sends nothing about you. No AI is needed.</p>
+    <form id="plan-form" class="plan" novalidate aria-label="Your wedding plan">
+      <p>We expect <label><span>Guests</span><input class="short" name="guests" type="number" min="1" inputmode="numeric" required></label> guests on <b id="weekday"></b> <label><span>Wedding date</span><input name="date" type="date" required></label>. The muhurtham runs from <label><span>Muhurtham starts</span><input name="start" type="time" required></label> to <label><span>Muhurtham ends</span><input name="end" type="time" required></label>, and the meal from <label><span>Meal starts</span><input name="mealStart" type="time"></label> to <label><span>Meal ends</span><input name="mealEnd" type="time"></label>.</p>
+      <p id="plan-problem" class="bad" role="alert"></p>
+    </form>
+    <div class="go-row"><button id="ask-all" class="go" type="button">Ask all four vendors</button><p id="verdict" role="status"></p></div>
+    <p class="small">A sample wedding with four vendors that we made up. Asking reads each vendor's public terms and sends nothing about you.</p>
   </div>
 </section>
 
-<section class="day wrap" id="day">
-  <h2>The day, hour by hour</h2>
+<section class="day" id="day"><div class="wrap">
+  <h2>One night, one morning</h2>
   <div id="day-ruler" class="day-ruler"></div>
   <p class="key"><span><i class="bar open"></i>doors open</span><span><i class="bar work"></i>setting up</span><span><i class="bar pack"></i>packing up</span><span><i class="bar over"></i>clash</span></p>
-</section>
+</div></section>
 
-<section class="guests wrap" aria-labelledby="guests-title">
-  <h2 id="guests-title"><label for="guest-range"><span id="guest-count">340</span> guests</label></h2>
-  <div class="guest-scale"><div id="guest-ruler"></div><input id="guest-range" type="range" min="0" max="600" step="5" aria-describedby="guest-note"></div>
-  <p id="guest-note" class="note"></p>
-  <h2 class="power-title">Power, in kW</h2>
-  <div id="power-ruler" class="power-ruler"></div>
-  <p id="power-note" class="note"></p>
-</section>
+<section class="guests" aria-labelledby="guests-title"><div class="wrap">
+  <div>
+    <h2 id="guests-title"><label for="guest-range"><span id="guest-count">340</span> guests</label></h2>
+    <div class="guest-scale"><div id="guest-ruler"></div><input id="guest-range" type="range" min="0" max="600" step="5" aria-describedby="guest-note"></div>
+    <p id="guest-note" class="note"></p>
+  </div>
+  <div>
+    <h2 class="power-title">Power, in kW</h2>
+    <div id="power-ruler" class="power-ruler"></div>
+    <p id="power-note" class="note"></p>
+  </div>
+</div></section>
 
 <section class="settle" id="settle" tabindex="-1" aria-labelledby="settle-title"><div class="wrap">
   <h2 id="settle-title">Clashes will show here</h2>
@@ -109,6 +118,6 @@
   <p>The checker is plain JavaScript with no dependencies. It works for any event with more than one vendor: <a href="checker/clash-checker.js">clash-checker.js</a> and <a href="checker/vendor-terms.js">vendor-terms.js</a>.</p></div>
 </section>
 </main>
-<footer class="wrap"><p><a href="{{hallPage}}">{{hallName}}</a>, <a href="{{catererPage}}">{{catererName}}</a>, <a href="{{decoratorPage}}">{{decoratorName}}</a> and <a href="{{photographerPage}}">{{photographerName}}</a> are fictional. Nothing here is booked and no money moves. Made by <a href="https://www.webversearena.com">WebVerse Arena</a> in Chennai for the Open Agentic Web Challenge.</p></footer>
+<footer class="wrap"><p><a href="{{hallPage}}">{{hallName}}</a>, <a href="{{catererPage}}">{{catererName}}</a>, <a href="{{decoratorPage}}">{{decoratorName}}</a> and <a href="{{photographerPage}}">{{photographerName}}</a> are fictional, and the pictures were made with AI. Nothing here is booked and no money moves. Made by <a href="https://www.webversearena.com">WebVerse Arena</a> in Chennai for the Open Agentic Web Challenge.</p></footer>
 </body>
 </html>

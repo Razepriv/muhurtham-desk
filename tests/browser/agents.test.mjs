@@ -94,7 +94,7 @@ test("the board works without any AI, and agreements close the clashes", { timeo
   }
   assert.deepEqual(counts, [2, 1, 1, 0]);
   assert.match(await page.run("document.querySelector('#verdict').textContent"), /Nothing clashes/);
-  assert.match(await page.run("document.querySelector('#kolam').getAttribute('aria-label')"), /closed/);
+  assert.match(await page.run("document.querySelector('#thread').getAttribute('aria-label')"), /nothing clashes/);
   await page.run("document.querySelector('#agreed button').click()");
   await page.until("document.querySelectorAll('#clashes > li').length >= 1", "the clash to come back after Undo");
   assert.deepEqual(page.problems, []);
@@ -134,10 +134,11 @@ test("a family can write in a vendor, and add one by web address", { timeout: 30
 test("each vendor page answers for a day and a slider, at phone width too", { timeout: 40000 }, async () => {
   for (const id of ["hall", "caterer", "decorator", "photographer"]) {
     const page = await chrome.page(`${origins[id]}/`, { width: 375, height: 812 });
-    await page.until("!!document.querySelector('input[type=range]')", `${id}'s page`);
+    // The slider is in the HTML, so wait until the page's scripts have run too.
+    await page.until("document.readyState === 'complete' && !!document.querySelector('input[type=range]')", `${id}'s page`);
     assert.ok(await page.run("document.documentElement.scrollWidth <= document.documentElement.clientWidth"), `${id} is wider than the phone`);
     const words = await page.run("document.querySelector('main section').innerText");
-    await page.run("(() => { const range = document.querySelector('input[type=range]'); range.value = range.min; range.dispatchEvent(new Event('input', {bubbles: true})); })()");
+    await page.run("(() => { const range = document.querySelector('input[type=range]'); range.value = range.value === range.min ? range.max : range.min; range.dispatchEvent(new Event('input', {bubbles: true})); })()");
     assert.notEqual(await page.run("document.querySelector('main section').innerText"), words, `${id}'s slider changes its words`);
     const before = await page.run("document.querySelector('#day').innerText.length");
     await page.run("document.querySelector('#day form').requestSubmit()");

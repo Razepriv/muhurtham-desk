@@ -95,6 +95,26 @@ export function drawDay(place, desk, fresh) {
       h("div", { class: "track", "aria-hidden": "true" }, bars));
   });
   place.replaceChildren(h("div", { class: "day-scale" }, ticks, bands, h("ul", {}, rows)));
+  hangSky(place, (SUNRISE - from) / (to - from));
+}
+
+// The sky behind the day is one photograph of one night. The sun comes up in it at this
+// share of its width, and in Chennai in February at about this minute of the day.
+const SUN_IN_PICTURE = 0.5;
+const SUNRISE = 6 * HOUR + 32;
+let sunAt = 0.5;
+
+/** Place the photograph so that its sunrise stands at the hour of the sunrise. */
+export function hangSky(place, share = sunAt) {
+  sunAt = share;
+  const section = place.closest("section");
+  const box = section.getBoundingClientRect();
+  const scale = place.getBoundingClientRect();
+  if (!box.width) return;
+  const sun = scale.left - box.left + share * scale.width;
+  const width = Math.max(sun / SUN_IN_PICTURE, (box.width - sun) / (1 - SUN_IN_PICTURE), box.height * 2);
+  section.style.setProperty("--sky-width", `${Math.ceil(width)}px`);
+  section.style.setProperty("--sky-left", `${Math.round(sun - width * SUN_IN_PICTURE)}px`);
 }
 
 export function guestScale(desk) {

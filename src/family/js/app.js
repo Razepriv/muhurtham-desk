@@ -4,13 +4,12 @@ import { sayDate } from "../checker/clash-checker.js";
 import { FORMAT } from "../checker/vendor-terms.js";
 import { fetchTerms } from "./ask.js";
 import { DIRECTORY } from "./directory.js";
-import { drawKolam, setKolam } from "./kolam.js";
-import { drawDay, drawGuests, drawPower, guestScale, h } from "./rulers.js";
+import { drawDay, drawGuests, drawPower, guestScale, h, hangSky } from "./rulers.js";
+import { drawTable, picturesOf } from "./table.js";
 import { desk } from "./the-desk.js";
 
 const $ = (selector) => document.querySelector(selector);
 const planForm = $("#plan-form");
-const kolam = $("#kolam");
 const errors = new Map();
 const busy = new Set();
 const fresh = new Set();
@@ -39,7 +38,7 @@ function showVerdict(report) {
   } else {
     verdict.replaceChildren(h("b", {}, "Nothing clashes."), ` ${said}${report.unknowns.length ? ` ${plural(report.unknowns.length, "question is", "questions are")} still open.` : ""}`);
   }
-  setKolam(kolam, answered ? report.clashes.length : null);
+  drawTable(desk, report, busy);
 }
 
 async function copy(text, button) {
@@ -55,10 +54,10 @@ async function copy(text, button) {
 
 function clashItem(clash) {
   return h("li", { class: "clash" },
+    h("div", { class: "pair" }, picturesOf(clash.vendors, desk), clash.gap ? h("p", { class: "gap" }, clash.gap) : null),
     h("h3", {}, clash.title),
     h("div", { class: "facts" },
-      clash.facts.map((fact) => h("p", {}, h("b", {}, fact.who), fact.text)),
-      clash.gap ? h("p", { class: "gap" }, clash.gap) : null),
+      clash.facts.map((fact) => h("p", {}, h("b", {}, fact.who), fact.text))),
     h("ul", { class: "fixes" }, clash.fixes.map((fix) => h("li", {},
       h("p", {}, h("b", {}, fix.vendor ? `Ask ${fix.who}` : "Or change your plan"), fix.ask),
       fix.vendor ? h("div", { class: "acts" },
@@ -182,7 +181,6 @@ function showHandFields() {
   document.querySelectorAll("#hand-form [data-for]").forEach((field) => { field.hidden = (field.dataset.for === "hall") !== hall; });
 }
 
-drawKolam(kolam);
 desk.listeners.push(render);
 planForm.addEventListener("change", planChanged);
 planForm.addEventListener("submit", (event) => { event.preventDefault(); planChanged(); });
@@ -195,3 +193,4 @@ $("#start-empty").addEventListener("click", () => { if (window.confirm("Remove e
 $("#start-again").addEventListener("click", () => { if (window.confirm("Go back to the sample wedding? This removes your plan and your vendors.")) { errors.clear(); desk.reset(); desk.changed(); } });
 showHandFields();
 render();
+new ResizeObserver(() => hangSky($("#day-ruler"))).observe($("#day"));

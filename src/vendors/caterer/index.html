@@ -14,32 +14,30 @@
 <script type="module" src="site.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the page</a>
-<header class="top wrap">
-  <p>{{name}} is made up for a demo. Nothing here can be booked.</p>
+<a class="skip" href="#day">Skip to the day check</a>
+<header class="top">
+  <p>A demo kitchen. Nothing here can be booked.</p>
   <nav aria-label="Page"><a href="#day">Your day</a><a href="#terms">Our terms</a><a href="#assistant">Ask us</a></nav>
 </header>
 <main id="main">
-<section class="hero wrap">
-  <div><h1>{{heading}}</h1><p class="lead">{{lead}}</p></div>
-  <figure class="scene" id="scene">{{scene}}</figure>
-</section>
-<section class="day band" id="day"><div class="wrap">
+<section class="table" id="scene" aria-label="The leaf, served in order">{{scene}}</section>
+<section class="day" id="day">
   <h2>{{dayHeading}}</h2>
   <form id="day-form" novalidate>
-    <label>Wedding date <input type="date" name="date" value="2027-02-14" required></label>
-    <label>Guests <input type="number" name="guests" value="340" min="1" inputmode="numeric" required></label>
-    <label>Muhurtham starts <input type="time" name="start" value="07:30" required></label>
-    <button class="go" type="submit">Check this day</button>
+    <p>Cook for <label><span>Guests</span><input type="number" name="guests" value="340" min="1" inputmode="numeric" required></label> guests on <label><span>Wedding date</span><input type="date" name="date" value="2027-02-14" required></label> with the muhurtham at <label><span>Muhurtham starts</span><input type="time" name="start" value="07:30" required></label></p>
+    <button type="submit">Ask the kitchen</button>
   </form>
   <div id="day-answer" role="status"></div>
-</div></section>
-<section class="terms band wrap" id="terms">
-  <h2>{{termsHeading}}</h2>
-  <dl>{{terms}}</dl>
-  <p class="file">Other websites can read the same terms in <a href="vendor-terms.json">vendor-terms.json</a>. <a href="{{family}}/">Muhurtham Desk</a> uses them to find clashes with your other vendors.</p>
 </section>
-<section id="assistant" class="assistant band wrap" aria-labelledby="assistant-heading">
+<section class="terms" id="terms">
+  <img src="art/rows.webp" width="1672" height="941" alt="A long dining hall before the first sitting, with rows of clean banana leaves laid on the tables." loading="lazy">
+  <div>
+    <h2>{{termsHeading}}</h2>
+    <dl>{{terms}}</dl>
+    <p class="file">Other websites can read the same terms in <a href="vendor-terms.json">vendor-terms.json</a>. <a href="{{family}}/">Muhurtham Desk</a> uses them to find clashes with your other vendors.</p>
+  </div>
+</section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
   <h2 id="assistant-heading">Ask {{name}}</h2>
   <p>{{assistantLead}}</p>
   <p class="assistant-note">Your messages go to the AI provider you choose in the settings below, using your own key.</p>
@@ -51,6 +49,6 @@
   </div>
 </section>
 </main>
-<footer class="wrap"><p>{{name}} is a fictional business. WebVerse Arena made it for the Open Agentic Web Challenge, together with <a href="{{family}}/">Muhurtham Desk</a>.</p></footer>
+<footer><p>{{name}} is a fictional business, and its pictures were made with AI. WebVerse Arena made it for the Open Agentic Web Challenge, together with <a href="{{family}}/">Muhurtham Desk</a>.</p></footer>
 </body>
 </html>

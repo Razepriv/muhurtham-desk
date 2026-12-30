@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}}, a demo {{tradeWord}} for Muhurtham Desk</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="{{ground}}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="preload" href="fonts/{{preload}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#day">Skip to the day check</a>
+<header class="top">
+  <p>A demo hall. Nothing here can be booked.</p>
+  <nav aria-label="Page"><a href="#day">Your day</a><a href="#terms">Our terms</a><a href="#assistant">Ask us</a></nav>
+</header>
+<main id="main">
+<section class="hall" id="scene" aria-label="One night in the hall">{{scene}}</section>
+<section class="day" id="day"><div class="wrap">
+  <h2>{{dayHeading}}</h2>
+  <form id="day-form" novalidate>
+    <label>Wedding date <input type="date" name="date" value="2027-02-14" required></label>
+    <label>Guests <input type="number" name="guests" value="340" min="1" inputmode="numeric" required></label>
+    <label>Muhurtham starts <input type="time" name="start" value="07:30" required></label>
+    <button class="go" type="submit">Check this day</button>
+  </form>
+  <div id="day-answer" role="status"></div>
+</div></section>
+<section class="terms" id="terms">
+  <img src="art/pillar.webp" width="1100" height="1375" alt="The foot of a teak pillar on its carved granite base, reflected in the red floor." loading="lazy">
+  <div>
+    <h2>{{termsHeading}}</h2>
+    <dl>{{terms}}</dl>
+    <p class="file">Other websites can read the same terms in <a href="vendor-terms.json">vendor-terms.json</a>. <a href="{{family}}/">Muhurtham Desk</a> uses them to find clashes with your other vendors.</p>
+  </div>
+</section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading"><div class="wrap">
+  <h2 id="assistant-heading">Ask {{name}}</h2>
+  <p>{{assistantLead}}</p>
+  <p class="assistant-note">Your messages go to the AI provider you choose in the settings below, using your own key.</p>
+  <p id="assistant-status" role="status">Connecting the assistant. If this message stays, it could not load. The rest of the page still works.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</div></section>
+</main>
+<footer class="wrap"><p>{{name}} is a fictional business, and its pictures were made with AI. WebVerse Arena made it for the Open Agentic Web Challenge, together with <a href="{{family}}/">Muhurtham Desk</a>.</p></footer>
+</body>
+</html>

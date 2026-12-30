@@ -1,7 +1,4 @@
-@font-face{font-family:Kavivanar;src:url(fonts/kavivanar-latin-400.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Mukta;src:url(fonts/mukta-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Mukta;src:url(fonts/mukta-latin-600.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--ground:#f9c8d6;--ink:#6b0a37;--mark:#ffa61a;--on-mark:#4d0627;--show:Kavivanar,Georgia,serif;--text:Mukta,system-ui,sans-serif;--round:4px}
-.hero h1{line-height:.95}
-.stage [data-step]{opacity:0;transform:translateY(-14px);transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
-.stage .on{opacity:1;transform:none}
+@font-face{font-family:Arima;src:url(fonts/arima-latin-300-500.woff2) format("woff2");font-weight:300 500;font-display:swap}
+@font-face{font-family:Pavanam;src:url(fonts/pavanam-latin-400.woff2) format("woff2");font-display:swap}
+/* Rani pink, jasmine and marigold. The night is the same pink with the light off. */
+:root{--rani:#910142;--night:#25020f;--petal:#ff86b5;--jasmine:#fdf3ea;--marigold:#ffa51f;--wine:#4b0424;--chat-bg:var(--jasmine);--chat-fg:var(--wine);--chat-muted:#80405c;--chat-line:#e4c3c6;--chat-soft:#f8e3dc;--chat-pad:0;--show:Arima,Georgia,serif;--text:Pavanam,system-ui,sans-serif;--edge:clamp(1.25rem,3.4vw,3.6rem)}

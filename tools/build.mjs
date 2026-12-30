@@ -83,6 +83,11 @@ async function common(out, { fonts, network, files, config, greeting }) {
   console.log(log.trim().split("\n").map((text) => `  ${text}`).join("\n"));
 }
 
+// Photographs, where a site has them.
+const copyArt = (from, out) => cp(path.join(ROOT, from, "art"), path.join(out, "art"), { recursive: true }).catch((error) => { if (error.code !== "ENOENT") throw error; });
+// Each vendor has its own page, style and scene.
+const own = (id, name) => read("src/vendors", id, name);
+
 const fontsIn = (css) => [...new Set([...css.matchAll(/url\(fonts\/([\w.-]+)\)/g)].map((match) => match[1]))];
 
 const directory = [];
@@ -93,7 +98,7 @@ for (const id of VENDORS) {
   const { knowsDates, ...terms } = checked.terms;
   directory.push({ id, name: terms.name, trade: terms.trade, page: terms.page, network: `${ORIGINS[id]}/${site.network}`, terms: `${ORIGINS[id]}/${FILE_NAME}` });
   console.log(`${terms.name} -> ${path.relative(ROOT, path.join(OUT, id))}`);
-  const css = `${await read("src/vendors", id, "theme.css")}:root{--chat:${site.colors.primary}}\n${await read("src/vendor/vendor.css")}${await read("src/shared/assistant.css")}`;
+  const css = `${await read("src/vendors", id, "theme.css")}:root{--chat:${site.colors.primary}}\n${await own(id, "vendor.css")}${await read("src/shared/assistant.css")}`;
   const values = {
     ...site, id, name: terms.name, ground: site.colors.ground, family: ORIGINS.family,
     scene: { raw: site.scene(terms) },
@@ -104,9 +109,9 @@ for (const id of VENDORS) {
     network: site.network, greeting: site.greeting, fonts: fontsIn(css),
     config: { brand: terms.name, network: site.network, front: site.front, description: site.description, samples: site.samples, primary: site.colors.primary, peers: [], agentTools: ["check_day", "read_terms"] },
     files: {
-      "index.html": fill(await read("src/vendor/index.html"), values, escapeHtml),
+      "index.html": fill(await own(id, "index.html"), values, escapeHtml),
       "styles.css": css,
-      "app.js": await read("src/vendor/app.js"), "scene.js": await read("src/vendor/scene.js"), "answer.js": await read("src/vendor/answer.js"),
+      "app.js": await read("src/vendor/app.js"), "scene.js": await own(id, "scene.js"), "answer.js": await read("src/vendor/answer.js"),
       "site-actions.js": await read("src/vendor/site-actions.js"), "bridge/bridge-actions.js": await read("src/vendor/bridge-actions.js"),
       "terms.js": `// The same terms as ${FILE_NAME}. Both are written by tools/build.mjs.\nexport const TERMS = ${JSON.stringify(terms, null, 2)};\n`,
       [FILE_NAME]: json(terms),
@@ -115,6 +120,8 @@ for (const id of VENDORS) {
     },
   });
 }
+
+for (const id of VENDORS) await copyArt(`src/vendors/${id}`, path.join(OUT, id));
 
 let hasFamily = true;
 try { await readdir(path.join(ROOT, "src/family/js")); } catch { hasFamily = false; }
@@ -134,6 +141,7 @@ if (hasFamily) {
       [`${site.network}.hocon`]: fill(await read("src/family/network.hocon"), { ...values, samples: JSON.stringify(site.samples) }),
     },
   });
+  await copyArt("src/family", out);
   await cp(path.join(ROOT, "src/family/js"), path.join(out, "js"), { recursive: true });
   await writeFile(path.join(out, "js/directory.js"), `// The demo vendors' addresses, written by tools/build.mjs.\nexport const DIRECTORY = ${JSON.stringify(directory, null, 2)};\n`);
 }

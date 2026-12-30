@@ -63,7 +63,8 @@ Without a key, a button reads the same terms from each vendor's public file.
   any event with more than one vendor.
 - **The `check_event` action.** Any agent site can send an event and its vendors' web
   addresses to Muhurtham Desk and get the clashes back. It stores nothing.
-- **The vendor site.** `src/vendor/` turns one terms file into a site with an agent.
+- **The vendor's agent.** `src/vendor/` turns one terms file into a site's day check and
+  agent. Each demo vendor brings its own design in `src/vendors/`.
 
 ## Tests
 
@@ -94,7 +95,7 @@ Vercel. Without them, other sites cannot read the agent files.
 
 - `src/checker/` the format and the clash checker
 - `src/family/` Muhurtham Desk
-- `src/vendor/` the shared vendor site; `src/vendors/` each vendor's terms, words and drawing
+- `src/vendor/` the vendors' day check and agent; `src/vendors/` each vendor's terms, page and pictures
 - `src/shared/` the assistant's connection to a page
 - `third_party/` the challenge's starter kit, unchanged
 - `tools/` build, serve and check
@@ -102,5 +103,5 @@ Vercel. Without them, other sites cannot read the agent files.
 ## Licence
 
 Apache 2.0, see [LICENSE](LICENSE). The starter kit has its own notices in
-[third_party](third_party/README.md). Fonts are under the SIL Open Font License, see
+[third_party](third_party/README.md). The pictures were made with AI for this project. Fonts are under the SIL Open Font License, see
 [src/fonts/OFL.txt](src/fonts/OFL.txt).

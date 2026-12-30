@@ -1,8 +1,7 @@
-@font-face{font-family:Rozha;src:url(fonts/rozha-latin-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Tiro;src:url(fonts/tiro-tamil-latin-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Mukta;src:url(fonts/mukta-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Mukta;src:url(fonts/mukta-latin-600.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--ground:#4a130c;--ink:#f6d9ae;--mark:#ff8a4c;--on-mark:#3a0d07;--show:Rozha,Georgia,serif;--text:Mukta,system-ui,sans-serif;--tight:-.015em;--day-scheme:light}
-.hero h1{font-size:clamp(3.4rem,7.4vw,6.6rem)}
-.seats circle,.outside circle{fill:none;stroke:currentColor;stroke-width:1.2;transition:fill .2s,stroke .2s}
-.seats .on{fill:var(--ink)}
-.outside circle{opacity:0}.outside .on{fill:var(--mark);stroke:var(--mark);opacity:1}
+/* Mukta's own digits are small old-style ones; times and seats need full height. */
+@font-face{font-family:Digits;src:url(fonts/anek-latin-latin-300-800.woff2) format("woff2");font-weight:300 800;font-stretch:75% 125%;unicode-range:U+30-39;font-display:swap}
+/* Lime plaster, red oxide, teak and brass: the four materials of the hall. */
+:root{--night:#0c0f17;--plaster:#f2f0eb;--teak:#2a1510;--oxide:#74241a;--brass:#d9b36c;--chat-bg:var(--plaster);--chat-fg:var(--teak);--chat-muted:#6a5148;--chat-line:#cdc3bc;--chat-soft:#e8e2da;--chat-pad:0;--show:Tiro,Georgia,serif;--text:Digits,Mukta,system-ui,sans-serif;--edge:clamp(1.25rem,4vw,4.5rem);--ease:cubic-bezier(.2,.7,.1,1)}
