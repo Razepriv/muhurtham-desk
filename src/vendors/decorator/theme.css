@@ -1,0 +1,7 @@
+@font-face{font-family:Kavivanar;src:url(fonts/kavivanar-latin-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--ground:#f9c8d6;--ink:#6b0a37;--mark:#ffa61a;--on-mark:#4d0627;--show:Kavivanar,Georgia,serif;--text:Mukta,system-ui,sans-serif;--round:4px}
+.hero h1{line-height:.95}
+.stage [data-step]{opacity:0;transform:translateY(-14px);transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.stage .on{opacity:1;transform:none}

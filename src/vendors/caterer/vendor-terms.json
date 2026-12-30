@@ -1,0 +1,25 @@
+{
+  "format": "vendor-terms/0.1",
+  "id": "caterer",
+  "name": "Ezhu Ilai Kitchen",
+  "trade": "caterer",
+  "demo": true,
+  "updated": "2026-12-30",
+  "unavailable": [
+    "2027-01-31",
+    "2027-02-28"
+  ],
+  "needs": {
+    "setup": 300,
+    "readyBefore": 0,
+    "packdown": 120,
+    "minGuests": 400,
+    "maxGuests": 1500,
+    "powerKw": 11,
+    "sitting": 40,
+    "brings": [
+      "open-flame",
+      "steam-cooker"
+    ]
+  }
+}

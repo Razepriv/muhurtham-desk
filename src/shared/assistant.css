@@ -1,0 +1,31 @@
+/* Based on the agentify-website skill's templates/assistant.css (Apache 2.0). */
+#agent-app{
+  --ns-font:var(--text);--ns-bg:#fff;--ns-fg:#1d1a16;--ns-primary:var(--chat);--ns-accent:var(--chat);
+  --ns-border:#cfc8bd;--ns-panelbg:#fff;--ns-msgbg:#f3efe7;--ns-muted:#625b50;
+  margin-top:1.6rem;background:#fff;color:#1d1a16;padding:clamp(.8rem,2vw,1.4rem);font-size:1rem;line-height:1.5}
+#agent-app:not(.ns-composed-app){display:none}
+.assistant-panels{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;margin-top:12px}
+#agent-app.ns-composed-app [data-ns-slot="chat"]{height:620px}
+#agent-app .ns-chat{background:var(--ns-bg)}
+#agent-app h1,#agent-app h2,#agent-app h3{font-family:var(--text);font-size:1.1rem;margin:0;max-width:none}
+#agent-app p{max-width:none}
+#agent-app input[type="checkbox"],#agent-app input[type="radio"]{width:auto}
+#agent-app .ns-header{flex-wrap:wrap}
+#agent-app .ns-settings-body label{margin:4px 0;font-weight:400}
+#agent-app .ns-w-label{font-family:inherit}
+#agent-app .ns-widget label{margin:0}
+#agent-app .ns-w-radio label,#agent-app .ns-w-multi label,#agent-app .ns-w-toggle{font-weight:400}
+#agent-app .ns-w-toggle{font-size:13px}
+#agent-app button{margin:0}
+#agent-app .ns-w-choice{color:var(--ns-fg)}
+#agent-app .ns-devtoggle:not(.on):hover,#agent-app .ns-modal-close:hover{background:transparent}
+#agent-app .ns-w-choice:disabled:hover{background:#fafbfc}
+#agent-app .ns-consent{background:#fffbeb}
+#agent-app .ns-msgs:has(.ns-consent-actions)>.ns-turn-status{display:none}
+#agent-app .ns-msg{overflow-wrap:break-word}
+#agent-app .ns-consent-actions{flex-wrap:wrap}
+#agent-app .ns-consent-actions button{white-space:nowrap}
+body>dialog{color:#1d1a16;background:#fff}
+body>dialog h2{margin:0 0 12px;font:700 1.25em var(--text)}
+body>dialog button{margin-right:8px}
+@media (max-width:760px){.assistant-panels{grid-template-columns:minmax(0,1fr)}}

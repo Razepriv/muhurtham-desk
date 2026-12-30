@@ -1,0 +1,22 @@
+{
+  "format": "vendor-terms/0.1",
+  "id": "decorator",
+  "name": "Sevvanthi Pandhal",
+  "trade": "decorator",
+  "demo": true,
+  "updated": "2026-12-30",
+  "unavailable": [
+    "2027-02-21",
+    "2027-03-07"
+  ],
+  "needs": {
+    "setup": 480,
+    "readyBefore": 30,
+    "packdown": 150,
+    "powerKw": 9,
+    "brings": [
+      "fresh-flowers",
+      "ladder"
+    ]
+  }
+}

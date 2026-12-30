@@ -1,0 +1,7 @@
+{
+  "family": "http://127.0.0.1:8090",
+  "hall": "http://localhost:8091",
+  "caterer": "http://localhost:8092",
+  "decorator": "http://localhost:8093",
+  "photographer": "http://localhost:8094"
+}

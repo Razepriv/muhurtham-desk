@@ -1,0 +1,22 @@
+{
+  "format": "vendor-terms/0.1",
+  "id": "photographer",
+  "name": "Vidiyal Frames",
+  "trade": "photographer",
+  "demo": true,
+  "updated": "2026-12-30",
+  "unavailable": [
+    "2027-02-21"
+  ],
+  "needs": {
+    "setup": 90,
+    "readyBefore": 60,
+    "packdown": 30,
+    "powerKw": 3,
+    "stageBefore": 60,
+    "brings": [
+      "tripods",
+      "studio-lights"
+    ]
+  }
+}

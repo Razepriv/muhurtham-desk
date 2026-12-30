@@ -1,0 +1,8 @@
+@font-face{font-family:Rozha;src:url(fonts/rozha-latin-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--ground:#4a130c;--ink:#f6d9ae;--mark:#ff8a4c;--on-mark:#3a0d07;--show:Rozha,Georgia,serif;--text:Mukta,system-ui,sans-serif;--tight:-.015em;--day-scheme:light}
+.hero h1{font-size:clamp(3.4rem,7.4vw,6.6rem)}
+.seats circle,.outside circle{fill:none;stroke:currentColor;stroke-width:1.2;transition:fill .2s,stroke .2s}
+.seats .on{fill:var(--ink)}
+.outside circle{opacity:0}.outside .on{fill:var(--mark);stroke:var(--mark);opacity:1}
